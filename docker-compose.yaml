@@ -1,13 +1,13 @@
 services:
 
   #-----------------------------------
-  #---- Private-GPT services ---------
+  #---- Smarty-Doc services ---------
   #-----------------------------------
 
-  # Private-GPT service for the Ollama CPU and GPU modes
+  # Smarty-Doc service for the Ollama CPU and GPU modes
   # This service builds from an external Dockerfile and runs the Ollama mode.
-  private-gpt-ollama:
-    image: ${PGPT_IMAGE:-zylonai/private-gpt}:${PGPT_TAG:-0.6.2}-ollama  # x-release-please-version
+  smarty-doc-ollama:
+    image: ${PGPT_IMAGE:-zylonai/smarty-doc}:${PGPT_TAG:-0.6.2}-ollama  # x-release-please-version
     user: root
     build:
       context: .
@@ -32,10 +32,10 @@ services:
       ollama:
         condition: service_healthy
 
-  # Private-GPT service for the local mode
+  # Smarty-Doc service for the local mode
   # This service builds from a local Dockerfile and runs the application in local mode.
-  private-gpt-llamacpp-cpu:
-    image: ${PGPT_IMAGE:-zylonai/private-gpt}:${PGPT_TAG:-0.6.2}-llamacpp-cpu # x-release-please-version
+  smarty-doc-llamacpp-cpu:
+    image: ${PGPT_IMAGE:-zylonai/smarty-doc}:${PGPT_TAG:-0.6.2}-llamacpp-cpu # x-release-please-version
     user: root
     build:
       context: .
@@ -43,7 +43,7 @@ services:
     volumes:
       - ./local_data/:/home/worker/app/local_data
       - ./models/:/home/worker/app/models
-    entrypoint: sh -c ".venv/bin/python scripts/setup && .venv/bin/python -m private_gpt"
+    entrypoint: sh -c ".venv/bin/python scripts/setup && .venv/bin/python -m smarty_doc"
     ports:
       - "8001:8001"
     environment:

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Setup script for Ollama with better models for PrivateGPT
+# Setup script for Ollama with better models for SmartyDoc
 
 echo "Setting up Ollama for better conversational responses..."
 
@@ -28,5 +28,5 @@ ollama pull mistral:7b-instruct
 ollama pull codellama:7b-instruct
 
 echo "Ollama setup complete!"
-echo "To use Ollama with PrivateGPT, run:"
-echo "PGPT_PROFILES=ollama python3 -m private_gpt"
+echo "To use Ollama with SmartyDoc, run:"
+echo "PGPT_PROFILES=ollama python3 -m smarty_doc"

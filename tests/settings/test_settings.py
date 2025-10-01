@@ -1,4 +1,4 @@
-from private_gpt.settings.settings import Settings, settings
+from smarty_doc.settings.settings import Settings, settings
 from tests.fixtures.mock_injector import MockInjector
 
 

@@ -17,7 +17,7 @@ Many models are gated or private, requiring special access to use them. Follow t
    ```
 
 # Tokenizer Setup
-PrivateGPT uses the `AutoTokenizer` library to tokenize input text accurately. It connects to HuggingFace's API to download the appropriate tokenizer for the specified model.
+SmartyDoc uses the `AutoTokenizer` library to tokenize input text accurately. It connects to HuggingFace's API to download the appropriate tokenizer for the specified model.
 
 ## Configuring the Tokenizer
 1. **Specify the Model:**
@@ -28,13 +28,13 @@ PrivateGPT uses the `AutoTokenizer` library to tokenize input text accurately. I
    ```
 2. **Set Access Token for Gated Models:**
    If you are using a gated model, ensure the `access_token` is set as mentioned in the previous section.
-This configuration ensures that PrivateGPT can download and use the correct tokenizer for the model you are working with.
+This configuration ensures that SmartyDoc can download and use the correct tokenizer for the model you are working with.
 
 # Embedding dimensions mismatch
 If you encounter an error message like `Embedding dimensions mismatch`, it is likely due to the embedding model and
 current vector dimension mismatch. To resolve this issue, ensure that the model and the input data have the same vector dimensions.
 
-By default, PrivateGPT uses `nomic-embed-text` embeddings, which have a vector dimension of 768.
+By default, SmartyDoc uses `nomic-embed-text` embeddings, which have a vector dimension of 768.
 If you are using a different embedding model, ensure that the vector dimensions match the model's output.
 
 <Callout intent = "warning">
@@ -57,8 +57,8 @@ If you encounter an out-of-memory error while running `llama-cpp` with CUDA, you
     ```bash
     TOKENIZERS_PARALLELISM=true
     ```
-2. **Run PrivateGPT:**
+2. **Run SmartyDoc:**
     ```bash
-    poetry run python -m privategpt
+    poetry run python -m smarty_doc
     ```
 Give thanks to [MarioRossiGithub](https://github.com/MarioRossiGithub) for providing the following solution.

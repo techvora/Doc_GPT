@@ -2,13 +2,13 @@
 # Visit https://bit.ly/cffinit to generate yours today!
 
 cff-version: 1.2.0
-title: PrivateGPT
+title: SmartyDoc
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
 type: software
 authors:
-  - name: Zylon by PrivateGPT
+  - name: Zylon by SmartyDoc
     address: hello@zylon.ai
     website: 'https://www.zylon.ai/'
 repository-code: 'https://github.com/zylon-ai/private-gpt'

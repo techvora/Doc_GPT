@@ -1,27 +1,33 @@
-# poetry install --extras "ui llms-llama-cpp vector-stores-qdrant embeddings-huggingface"
+# Local Model Configuration - Universal Loader
+# This configuration allows you to use ANY local model format by just putting it in the models directory
+# Supported formats: GGUF, PyTorch (.bin, .safetensors), ONNX (.onnx), HuggingFace, Sentence Transformers
+
 server:
   env_name: ${APP_ENV:local}
 
 llm:
-  mode: llamacpp
-  # Should be matching the selected model
-  max_new_tokens: 512
-  context_window: 3900
-  tokenizer: meta-llama/Meta-Llama-3.1-8B-Instruct
-  prompt_style: "llama3"
+  mode: ollama
+  max_new_tokens: 1024
+  context_window: 4096
+  temperature: 0.7
 
-llamacpp:
-  llm_hf_repo_id: lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF
-  llm_hf_model_file: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf
+# Ollama model settings
+ollama:
+  model: llama3:8b-instruct-q5_K_M  # Use Llama3 8B model for better responses
+  base_url: http://localhost:11434
 
+# Ollama embedding settings
 embedding:
-  mode: huggingface
+  mode: ollama
+  ingest_mode: simple
+  embed_dim: 768  # nomic-embed-text has 768 dimensions
 
-huggingface:
-  embedding_hf_model_name: nomic-ai/nomic-embed-text-v1.5
+ollama_embedding:
+  model: nomic-embed-text:latest
+  base_url: http://localhost:11434
 
 vectorstore:
   database: qdrant
 
 qdrant:
-  path: local_data/private_gpt/qdrant
+  path: local_data/smarty_doc/qdrant

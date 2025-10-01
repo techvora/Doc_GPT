@@ -3,7 +3,7 @@ instances:
   - url: privategpt.docs.buildwithfern.com
     custom-domain: docs.privategpt.dev
 
-title: PrivateGPT | Docs
+title: SmartyDoc | Docs
 
 # The tabs definition, in the top left corner
 tabs:
@@ -41,7 +41,7 @@ navigation:
         contents:
           - page: Quickstart
             path: ./docs/pages/quickstart/quickstart.mdx
-  # How to install PrivateGPT, with FAQ and troubleshooting
+  # How to install SmartyDoc, with FAQ and troubleshooting
   - tab: installation
     layout:
       - section: Getting started
@@ -52,7 +52,7 @@ navigation:
             path: ./docs/pages/installation/installation.mdx
           - page: Troubleshooting
             path: ./docs/pages/installation/troubleshooting.mdx
-  # Manual of PrivateGPT: how to use it and configure it
+  # Manual of SmartyDoc: how to use it and configure it
   - tab: manual
     layout:
       - section: General configuration
@@ -93,7 +93,7 @@ navigation:
         contents:
           - page: Summarize
             path: ./docs/pages/recipes/summarize.mdx
-  # More advanced usage of PrivateGPT, by API
+  # More advanced usage of SmartyDoc, by API
   - tab: api-reference
     layout:
       - section: Overview

@@ -8,10 +8,21 @@ ui:
 
 llm:
   mode: sagemaker
+  max_new_tokens: 512
+  context_window: 2048
+  temperature: 0.7
 
 embedding:
   mode: sagemaker
+  ingest_mode: simple
+  embed_dim: 768
 
 sagemaker:
-  llm_endpoint_name: llm
-  embedding_endpoint_name: embedding
+  llm_endpoint_name: ${SAGEMAKER_LLM_ENDPOINT:your-llm-endpoint-name}
+  embedding_endpoint_name: ${SAGEMAKER_EMBEDDING_ENDPOINT:your-embedding-endpoint-name}
+
+vectorstore:
+  database: qdrant
+
+qdrant:
+  path: local_data/smarty_doc/qdrant

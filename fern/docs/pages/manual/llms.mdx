@@ -1,6 +1,6 @@
 ## Running the Server
 
-PrivateGPT supports running with different LLMs & setups.
+SmartyDoc supports running with different LLMs & setups.
 
 ### Local models
 
@@ -8,7 +8,7 @@ Both the LLM and the Embeddings model will run locally.
 
 Make sure you have followed the *Local LLM requirements* section before moving on.
 
-This command will start PrivateGPT using the `settings.yaml` (default profile) together with the `settings-local.yaml`
+This command will start SmartyDoc using the `settings.yaml` (default profile) together with the `settings-local.yaml`
 configuration files. By default, it will enable both the API and the Gradio UI. Run:
 
 ```bash
@@ -18,7 +18,7 @@ PGPT_PROFILES=local make run
 or
 
 ```bash
-PGPT_PROFILES=local poetry run python -m private_gpt
+PGPT_PROFILES=local poetry run python -m smarty_doc
 ```
 
 When the server is started it will print a log *Application startup complete*.
@@ -27,9 +27,9 @@ using Swagger UI.
 
 #### Customizing low level parameters
 
-Currently, not all the parameters of `llama.cpp` and `llama-cpp-python` are available at PrivateGPT's `settings.yaml` file.
+Currently, not all the parameters of `llama.cpp` and `llama-cpp-python` are available at SmartyDoc's `settings.yaml` file.
 In case you need to customize parameters such as the number of layers loaded into the GPU, you might change
-these at the `llm_component.py` file under the `private_gpt/components/llm/llm_component.py`.
+these at the `llm_component.py` file under the `smarty_doc/components/llm/llm_component.py`.
 
 ##### Available LLM config options
 
@@ -52,7 +52,7 @@ recommended models, instead of custom tuning the parameters.
 ### Using OpenAI
 
 If you cannot run a local model (because you don't have a GPU, for example) or for testing purposes, you may
-decide to run PrivateGPT using OpenAI as the LLM and Embeddings model.
+decide to run SmartyDoc using OpenAI as the LLM and Embeddings model.
 
 In order to do so, create a profile `settings-openai.yaml` with the following contents:
 
@@ -67,13 +67,13 @@ openai:
                                # Note: Open AI Models are listed here: https://platform.openai.com/docs/models
 ```
 
-And run PrivateGPT loading that profile you just created:
+And run SmartyDoc loading that profile you just created:
 
 `PGPT_PROFILES=openai make run`
 
 or
 
-`PGPT_PROFILES=openai poetry run python -m private_gpt`
+`PGPT_PROFILES=openai poetry run python -m smarty_doc`
 
 When the server is started it will print a log *Application startup complete*.
 Navigate to http://localhost:8001 to use the Gradio UI or to http://localhost:8001/docs (API section) to try the API.
@@ -94,14 +94,14 @@ llm:
 This mode uses the same settings as the `openai` mode.
 
 As an example, you can follow the [vLLM quickstart guide](https://docs.vllm.ai/en/latest/getting_started/quickstart.html#openai-compatible-server)
-to run an OpenAI compatible server. Then, you can run PrivateGPT using the `settings-vllm.yaml` profile:
+to run an OpenAI compatible server. Then, you can run SmartyDoc using the `settings-vllm.yaml` profile:
 
 `PGPT_PROFILES=vllm make run`
 
 ### Using Azure OpenAI
 
 If you cannot run a local model (because you don't have a GPU, for example) or for testing purposes, you may
-decide to run PrivateGPT using Azure OpenAI as the LLM and Embeddings model.
+decide to run SmartyDoc using Azure OpenAI as the LLM and Embeddings model.
 
 In order to do so, create a profile `settings-azopenai.yaml` with the following contents:
 
@@ -122,13 +122,13 @@ azopenai:
   llm_model: <openai_model_to_use> # Optional model to use. Default is "gpt-35-turbo"
 ```
 
-And run PrivateGPT loading that profile you just created:
+And run SmartyDoc loading that profile you just created:
 
 `PGPT_PROFILES=azopenai make run`
 
 or
 
-`PGPT_PROFILES=azopenai poetry run python -m private_gpt`
+`PGPT_PROFILES=azopenai poetry run python -m smarty_doc`
 
 When the server is started it will print a log *Application startup complete*.
 Navigate to http://localhost:8001 to use the Gradio UI or to http://localhost:8001/docs (API section) to try the API.
@@ -153,13 +153,13 @@ sagemaker:
   embedding_endpoint_name: huggingface-pytorch-inference-2023-11-03-07-41-36-479
 ```
 
-And run PrivateGPT loading that profile you just created:
+And run SmartyDoc loading that profile you just created:
 
 `PGPT_PROFILES=sagemaker make run`
 
 or
 
-`PGPT_PROFILES=sagemaker poetry run python -m private_gpt`
+`PGPT_PROFILES=sagemaker poetry run python -m smarty_doc`
 
 When the server is started it will print a log *Application startup complete*.
 Navigate to http://localhost:8001 to use the Gradio UI or to http://localhost:8001/docs (API section) to try the API.
@@ -183,13 +183,13 @@ ollama:
   api_base: <ollama-api-base-url> # Defaults to http://localhost:11434
 ```
 
-And run PrivateGPT loading that profile you just created:
+And run SmartyDoc loading that profile you just created:
 
 `PGPT_PROFILES=ollama make run`
 
 or
 
-`PGPT_PROFILES=ollama poetry run python -m private_gpt`
+`PGPT_PROFILES=ollama poetry run python -m smarty_doc`
 
 When the server is started it will print a log *Application startup complete*.
 Navigate to http://localhost:8001 to use the Gradio UI or to http://localhost:8001/docs (API section) to try the API.
@@ -203,7 +203,7 @@ To deploy Ollama and pull models using IPEX-LLM, please refer to [this guide](ht
 ### Using Gemini
 
 If you cannot run a local model (because you don't have a GPU, for example) or for testing purposes, you may
-decide to run PrivateGPT using Gemini as the LLM and Embeddings model. In addition, you will benefit from
+decide to run SmartyDoc using Gemini as the LLM and Embeddings model. In addition, you will benefit from
 multimodal inputs, such as text and images, in a very large contextual window.
 
 In order to do so, create a profile `settings-gemini.yaml` with the following contents:
@@ -221,13 +221,13 @@ gemini:
   embedding_model: <gemini_embeddings_to_use>   # Optional model to use. Default is "models/embedding-001"
 ```
 
-And run PrivateGPT loading that profile you just created:
+And run SmartyDoc loading that profile you just created:
 
 `PGPT_PROFILES=gemini make run`
 
 or
 
-`PGPT_PROFILES=gemini poetry run python -m private_gpt`
+`PGPT_PROFILES=gemini poetry run python -m smarty_doc`
 
 When the server is started it will print a log *Application startup complete*.
 Navigate to http://localhost:8001 to use the Gradio UI or to http://localhost:8001/docs (API section) to try the API.

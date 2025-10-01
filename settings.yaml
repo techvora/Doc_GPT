@@ -1,5 +1,5 @@
 # The default configuration file.
-# More information about configuration can be found in the documentation: https://docs.privategpt.dev/
+# More information about configuration can be found in the documentation: https://docs.smartydoc.dev/
 # Syntax in `private_pgt/settings/settings.py`
 server:
   env_name: ${APP_ENV:prod}
@@ -20,7 +20,7 @@ data:
   local_ingestion:
     enabled: ${LOCAL_INGESTION_ENABLED:false}
     allow_ingest_from: ["*"]
-  local_data_folder: local_data/private_gpt
+  local_data_folder: local_data/smarty_doc
 
 ui:
   enabled: true
@@ -104,12 +104,12 @@ nodestore:
   database: simple
 
 milvus:
-  uri: local_data/private_gpt/milvus/milvus_local.db
+  uri: local_data/smarty_doc/milvus/milvus_local.db
   collection_name: milvus_db
   overwrite: false
 
 qdrant:
-  path: local_data/private_gpt/qdrant
+  path: local_data/smarty_doc/qdrant
 
 postgres:
   host: localhost
@@ -117,7 +117,7 @@ postgres:
   database: postgres
   user: postgres
   password: postgres
-  schema_name: private_gpt
+  schema_name: smarty_doc
 
 sagemaker:
   llm_endpoint_name: huggingface-pytorch-tgi-inference-2023-09-25-19-53-32-140
@@ -150,3 +150,17 @@ gemini:
   api_key: ${GOOGLE_API_KEY:}
   model: models/gemini-pro
   embedding_model: models/embedding-001
+
+universal:
+  model_path: models/
+  model_type: null
+  device: auto
+  trust_remote_code: true
+
+universal_embedding:
+  model_path: models/
+  model_type: null
+  device: auto
+  trust_remote_code: true
+  normalize_embeddings: true
+  max_length: 512

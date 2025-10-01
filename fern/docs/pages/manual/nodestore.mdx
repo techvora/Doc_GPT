@@ -1,5 +1,5 @@
 ## NodeStores
-PrivateGPT supports **Simple** and [Postgres](https://www.postgresql.org/) providers. Simple being the default.
+SmartyDoc supports **Simple** and [Postgres](https://www.postgresql.org/) providers. Simple being the default.
 
 In order to select one or the other, set the `nodestore.database` property in the `settings.yaml` file to `simple` or `postgres`.
 
@@ -36,7 +36,7 @@ The available configuration options are:
 | **database**  | The specific database to connect to. Default is `postgres` |
 | **user**      | The username for database access. Default is `postgres` |
 | **password**  | The password for database access. (Required)            |
-| **schema_name** | The database schema to use. Default is `private_gpt`       |
+| **schema_name** | The database schema to use. Default is `smarty_doc`       |
 
 For example:
 ```yaml
@@ -49,18 +49,18 @@ postgres:
   database: postgres
   user: postgres
   password: <PASSWORD>
-  schema_name: private_gpt
+  schema_name: smarty_doc
 ```
 
 Given the above configuration, Two PostgreSQL tables will be created upon successful connection: one for storing metadata related to the index and another for document data itself.
 
 ```
-postgres=# \dt private_gpt.*
+postgres=# \dt smarty_doc.*
                   List of relations
    Schema    |      Name       | Type  |    Owner     
 -------------+-----------------+-------+--------------
- private_gpt | data_docstore   | table | postgres
- private_gpt | data_indexstore | table | postgres
+ smarty_doc | data_docstore   | table | postgres
+ smarty_doc | data_indexstore | table | postgres
 
 postgres=# 
 ```

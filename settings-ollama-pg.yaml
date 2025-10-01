@@ -30,5 +30,5 @@ postgres:
   database: postgres
   user: postgres
   password: admin
-  schema_name: private_gpt
+  schema_name: smarty_doc
 

@@ -4,10 +4,10 @@ import argparse
 import logging
 from pathlib import Path
 
-from private_gpt.di import global_injector
-from private_gpt.server.ingest.ingest_service import IngestService
-from private_gpt.server.ingest.ingest_watcher import IngestWatcher
-from private_gpt.settings.settings import Settings
+from smarty_doc.di import global_injector
+from smarty_doc.server.ingest.ingest_service import IngestService
+from smarty_doc.server.ingest.ingest_watcher import IngestWatcher
+from smarty_doc.settings.settings import Settings
 
 logger = logging.getLogger(__name__)
 

@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from private_gpt.server.ingest.ingest_router import IngestResponse
+from smarty_doc.server.ingest.ingest_router import IngestResponse
 
 
 class IngestHelper:

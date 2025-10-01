@@ -1,1 +1,1 @@
-"""PrivateGPT scripts."""
+"""SmartyDoc scripts."""
