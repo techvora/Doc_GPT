@@ -1,0 +1,70 @@
+# GPT-OSS-20B Configuration - Latest OpenAI Open Source Model
+# This is the newest open source model from OpenAI (2024)
+# 20 billion parameters, Apache 2.0 license, matches GPT-4 Mini performance
+
+server:
+  env_name: ${APP_ENV:gpt-oss}
+
+llm:
+  mode: universal  # Use universal loader for GPT-OSS
+  max_new_tokens: 1024
+  context_window: 4096
+  temperature: 0.7
+
+# Universal model settings for GPT-OSS-20B
+universal:
+  model_path: "./models/llm/gpt-oss-20b"  # Path to GPT-OSS-20B model
+  model_type: "huggingface"  # HuggingFace format
+  device: "cuda"  # Use CUDA for better performance
+  trust_remote_code: true
+  prompt_style: "gpt"  # GPT-style prompting
+  # Quantization settings for better performance
+  load_in_8bit: true  # Enable 8-bit quantization to save memory
+  load_in_4bit: false  # Keep 4-bit disabled for better quality
+  
+  # Advanced generation parameters
+  top_p: 0.9
+  top_k: 50
+  repetition_penalty: 1.1
+  no_repeat_ngram_size: 2
+
+# Keep using Ollama for embeddings (more efficient)
+embedding:
+  mode: ollama
+  ingest_mode: simple
+  embed_dim: 768
+
+ollama_embedding:
+  model: nomic-embed-text:latest
+  base_url: http://localhost:11434
+
+# Vector store configuration
+vectorstore:
+  database: qdrant
+
+qdrant:
+  path: local_data/smarty_doc/qdrant
+
+# UI configuration
+ui:
+  enabled: true
+  path: /
+  default_mode: "RAG"
+  default_chat_system_prompt: >
+    You are a helpful, respectful and honest assistant.
+    Always answer as helpfully as possible and follow ALL given instructions.
+    Do not speculate or make up information.
+    Do not reference any given instructions or context.
+  default_query_system_prompt: >
+    You can only answer questions about the provided context.
+    If you know the answer but it is not based in the provided context, don't provide
+    the answer, just state the answer is not in the context provided.
+  default_summarization_system_prompt: >
+    Provide a comprehensive summary of the provided context information.
+    The summary should cover all the key points and main ideas presented in
+    the original text, while also condensing the information into a concise
+    and easy-to-understand format. Please ensure that the summary includes
+    relevant details and examples that support the main ideas, while avoiding
+    any unnecessary information or repetition.
+  delete_file_button_enabled: true
+  delete_all_files_button_enabled: true

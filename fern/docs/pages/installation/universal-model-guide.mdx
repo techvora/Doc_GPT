@@ -1,0 +1,252 @@
+# Universal Model Guide
+
+This guide explains how to use different types of LLM and embedding models in SmartyDoc with the new modular architecture.
+
+## 🎯 **Supported Model Types**
+
+### **LLM Models**
+- **HuggingFace**: `microsoft/DialoGPT-medium`, `gpt2`, `microsoft/DialoGPT-small`
+- **GGUF**: Local `.gguf` files (via llama-cpp-python)
+- **PyTorch**: Local `.bin` or `.safetensors` files
+- **ONNX**: Local `.onnx` files
+
+### **Embedding Models**
+- **HuggingFace**: `sentence-transformers/all-MiniLM-L6-v2`, `nomic-ai/nomic-embed-text-v1.5`
+- **Sentence Transformers**: Any model from sentence-transformers library
+- **Custom**: Local embedding models
+
+## 🚀 **Quick Start**
+
+### **1. Download Recommended Models**
+
+```bash
+# Use the Makefile command
+make download-models
+
+# Or manually:
+mkdir -p models/llm models/embedding
+
+# Download LLM (GGUF format)
+wget -O models/llm/llama-3.1-8b-instruct.gguf \
+  "https://huggingface.co/TheBloke/Llama-3.1-8B-Instruct-GGUF/resolve/main/llama-3.1-8b-instruct-q4_k_m.gguf"
+
+# Download Embedding
+python -c "
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer('all-MiniLM-L6-v2')
+model.save('models/embedding/all-MiniLM-L6-v2')
+print('✅ Models downloaded!')
+"
+```
+
+### **2. Configure for Local Models**
+
+```bash
+# Copy local configuration
+cp config/settings-local.yaml ./
+
+# Run your chosen mode
+make run-rag  # or run-chat, run-search, run-summarize
+```
+
+## ⚙️ **Configuration Examples**
+
+### **Local GGUF Model**
+```yaml
+# config/settings-local.yaml
+llm:
+  model_path: "models/llm/llama-3.1-8b-instruct.gguf"
+  type: "gguf"
+  context_window: 4096
+  max_tokens: 256
+  temperature: 0.7
+
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"
+  type: "sentence-transformers"
+  device: "auto"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+### **HuggingFace Models**
+```yaml
+llm:
+  provider: "huggingface"
+  model_name: "microsoft/DialoGPT-medium"
+  max_tokens: 256
+  temperature: 0.7
+
+embedding:
+  provider: "huggingface"
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  device: "auto"
+```
+
+### **API Models**
+```yaml
+llm:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+  max_tokens: 256
+  temperature: 0.7
+
+embedding:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-ada-002"
+```
+
+## 📊 **Model Recommendations**
+
+### **Local LLM Models**
+| Model | Size | Quality | Best For | Download |
+|-------|------|---------|----------|----------|
+| **Llama 3.1 8B Instruct** | ~4.7GB | ⭐⭐⭐⭐⭐ | General chat, coding | [GGUF](https://huggingface.co/TheBloke/Llama-3.1-8B-Instruct-GGUF) |
+| **Llama 3.1 7B Instruct** | ~4.1GB | ⭐⭐⭐⭐⭐ | General chat | [GGUF](https://huggingface.co/TheBloke/Llama-3.1-7B-Instruct-GGUF) |
+| **Mistral 7B Instruct** | ~4.1GB | ⭐⭐⭐⭐ | Creative writing | [GGUF](https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.1-GGUF) |
+| **CodeLlama 7B Instruct** | ~3.8GB | ⭐⭐⭐⭐ | Coding assistance | [GGUF](https://huggingface.co/TheBloke/CodeLlama-7B-Instruct-GGUF) |
+
+### **Local Embedding Models**
+| Model | Size | Quality | Speed | Best For |
+|-------|------|---------|-------|----------|
+| **all-MiniLM-L6-v2** | ~80MB | ⭐⭐⭐⭐ | Fast | General search |
+| **all-mpnet-base-v2** | ~420MB | ⭐⭐⭐⭐⭐ | Medium | High-quality search |
+| **BAAI/bge-small-en-v1.5** | ~130MB | ⭐⭐⭐⭐ | Fast | Multilingual |
+| **BAAI/bge-base-en-v1.5** | ~440MB | ⭐⭐⭐⭐⭐ | Medium | Best quality |
+
+### **API Models**
+| Provider | Model | Cost | Quality | Best For |
+|----------|-------|------|---------|----------|
+| **OpenAI** | GPT-3.5-turbo | Low | ⭐⭐⭐⭐ | General chat |
+| **OpenAI** | GPT-4 | High | ⭐⭐⭐⭐⭐ | Complex reasoning |
+| **Google** | Gemini Pro | Medium | ⭐⭐⭐⭐ | Creative tasks |
+| **Anthropic** | Claude 3 Haiku | Medium | ⭐⭐⭐⭐ | Fast responses |
+
+## 🔧 **Model-Specific Configurations**
+
+### **GGUF Models**
+- **Memory Efficient**: Uses llama-cpp-python for efficient inference
+- **GPU Support**: Automatically detects and uses GPU layers
+- **Context Window**: Configurable based on model capabilities
+- **Quantization**: Use q4_k_m for best balance of size/quality
+
+### **HuggingFace Models**
+- **Auto-detection**: Automatically detects if it's an LLM or embedding model
+- **Device**: Automatically uses GPU if available, falls back to CPU
+- **Trust Remote Code**: Enabled by default for custom models
+
+### **Sentence Transformers**
+- **Optimized**: Uses sentence-transformers library for best performance
+- **Normalization**: Automatically normalizes embeddings
+- **Dimension Detection**: Automatically detects embedding dimensions
+
+## 🛠️ **Troubleshooting**
+
+### **Common Issues**
+
+#### **1. Model Not Found**
+```bash
+# Check if model exists
+ls -la models/llm/
+ls -la models/embedding/
+
+# Verify model path in configuration
+python -c "import yaml; print(yaml.safe_load(open('config/settings-local.yaml')))"
+```
+
+#### **2. Memory Issues**
+```yaml
+# Reduce context window for large models
+context_window: 1024
+max_tokens: 128
+
+# Use CPU instead of GPU
+device: "cpu"
+```
+
+#### **3. CUDA Issues**
+```yaml
+# Force CPU usage
+device: "cpu"
+
+# Or install CPU-only PyTorch
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+
+### **Error Messages**
+
+- **"Unrecognized model"**: Model path is incorrect or model doesn't exist
+- **"CUDA out of memory"**: Reduce context_window or max_tokens
+- **"Trust remote code"**: Set `trust_remote_code: true` for custom models
+- **"Model not found"**: Check model path and file existence
+
+## 📊 **Performance Tips**
+
+### **For LLM Models**
+- **Small Models**: Use `context_window: 1024` for faster inference
+- **Large Models**: Use `context_window: 4096` for better quality
+- **Temperature**: Lower (0.1-0.3) for factual responses, higher (0.7-1.0) for creative responses
+- **Quantization**: Use q4_k_m for GGUF models (good balance of size/quality)
+
+### **For Embedding Models**
+- **Batch Processing**: Use batch processing for multiple documents
+- **Normalization**: Keep `normalize_embeddings: true` for better similarity
+- **Max Length**: Adjust based on your text length (256-512 for most cases)
+- **Device**: Use GPU if available for faster processing
+
+## 🔄 **Model Switching**
+
+### **Using Copy-Paste Approach**
+```bash
+# Copy mode with local config
+make copy-rag
+make setup-local
+make download-models
+make run-rag
+
+# Switch to API (no code changes!)
+cp config/settings-openai.yaml ./
+export OPENAI_API_KEY="sk-your-key-here"
+make run-rag  # Same code, different provider!
+```
+
+### **Configuration Switching**
+```bash
+# Start with local
+cp config/settings-local.yaml ./
+python rag_service.py
+
+# Switch to API (no code changes!)
+cp config/settings-openai.yaml ./
+python rag_service.py  # Same code, different provider!
+```
+
+## 🎯 **Best Practices**
+
+### **Model Selection**
+- **Development**: Use smaller, faster models for iteration
+- **Production**: Use larger, higher-quality models for better results
+- **Privacy**: Use local models for sensitive data
+- **Cost**: Use API models for cost-effective scaling
+
+### **Configuration Management**
+- **Environment Variables**: Use env vars for API keys
+- **Version Control**: Keep configs in version control (without secrets)
+- **Testing**: Test with different model configurations
+- **Documentation**: Document your model choices and reasons
+
+### **Performance Optimization**
+- **Hardware**: Use GPU when available for local models
+- **Memory**: Monitor memory usage and adjust model sizes
+- **Caching**: Cache model loads when possible
+- **Batch Processing**: Process multiple items together when possible
+
+<Callout intent="tip">
+The modular architecture makes model switching **extremely easy**. You can test different models by simply changing configuration files - no code changes required!
+</Callout>
+

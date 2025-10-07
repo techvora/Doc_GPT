@@ -1,0 +1,84 @@
+# Architecture Overview
+
+SmartyDoc follows a **modular, component-based architecture** designed for maximum reusability and maintainability. The architecture is built around the **DRY (Don't Repeat Yourself)** principle, ensuring that common functionality is shared across all modes.
+
+## 🎯 **Core Design Principles**
+
+### **🔄 Zero Code Complexity**
+- **Same Code, Different Providers**: The same code works for both local models and third-party APIs
+- **Configuration-Driven**: Switch between providers by changing configuration files only
+- **No Code Changes**: Never modify code to switch from local to API or vice versa
+
+### **📦 Modular Components**
+- **Self-Contained Modes**: Each mode can be copied and used independently
+- **Shared Core Services**: Common functionality is centralized in the `core/` directory
+- **Copy-Paste Ready**: Entire modes can be copied to other projects
+
+### **🧹 Clean Organization**
+- **Organized Folders**: Related files are grouped together
+- **Minimal Root**: Only essential files in the root directory
+- **Clear Separation**: Distinct boundaries between different concerns
+
+## 🏗️ **Architecture Components**
+
+### **📁 Modes Layer**
+The top-level components that provide specific functionality:
+- **RAG Mode**: Document query with Retrieval Augmented Generation
+- **Chat Mode**: Basic LLM conversation
+- **Search Mode**: Document search without LLM
+- **Summarize Mode**: Document summarization
+
+### **📁 Core Layer**
+Shared services and components used by all modes:
+- **Services**: Common business logic (IngestService, LLMService, etc.)
+- **Components**: Shared technical components (LLM, embedding, vector store)
+- **Settings**: Configuration management
+- **Utils**: Shared utilities and helpers
+
+### **📁 Configuration Layer**
+Organized configuration files for different setups:
+- **Local Configs**: For running with local models
+- **API Configs**: For using third-party APIs
+- **Mixed Configs**: For combining local and API providers
+
+## 🔄 **Data Flow**
+
+```mermaid
+graph TD
+    A[User Request] --> B[Mode Component]
+    B --> C[Core Services]
+    C --> D[Provider Detection]
+    D --> E{Provider Type}
+    E -->|Local| F[Local Provider]
+    E -->|API| G[API Provider]
+    F --> H[Response]
+    G --> H
+    H --> B
+    B --> I[User Response]
+```
+
+## 🎯 **Benefits**
+
+### **For Developers**
+- **Easy Integration**: Copy-paste components into any project
+- **Consistent API**: Same interface across all providers
+- **Maintainable**: Update core once, affects all modes
+- **Flexible**: Mix and match local and API providers
+
+### **For Users**
+- **No Learning Curve**: Same usage pattern regardless of provider
+- **Cost Effective**: Choose the right provider for each use case
+- **Privacy Control**: Keep sensitive data local when needed
+- **Performance**: Optimize for speed, cost, or privacy
+
+## 🚀 **Getting Started**
+
+1. **Choose Your Mode**: Select the functionality you need
+2. **Copy Components**: Copy mode + shared core to your project
+3. **Configure**: Choose your provider configuration
+4. **Run**: Start using with zero code changes
+
+<Callout intent="tip">
+The architecture is designed to be **copy-paste ready**. You can take any mode and use it in your own project without modification.
+</Callout>
+

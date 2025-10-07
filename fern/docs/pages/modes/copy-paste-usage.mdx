@@ -1,0 +1,274 @@
+# Copy-Paste Usage
+
+**How to Copy and Use SmartyDoc Modes in Your Projects**
+
+SmartyDoc modes are designed to be **copy-paste ready**, meaning you can take any mode and use it in your own project with minimal setup.
+
+## 🎯 **Copy-Paste Philosophy**
+
+### **Self-Contained Components**
+Each mode includes everything needed to run independently:
+- **Mode-specific code**: The main functionality
+- **Shared core services**: Common functionality
+- **Dependencies**: All required packages
+- **Documentation**: Usage guides and examples
+
+### **Zero Configuration Complexity**
+- **Same code everywhere**: No modifications needed
+- **Configuration-driven**: Switch providers via config only
+- **Environment agnostic**: Works in any environment
+
+## 🚀 **Basic Copy-Paste Process**
+
+### **1. Choose Your Mode**
+```bash
+# Available modes
+ls smarty_doc/modes/
+# rag_mode/     - Document query with RAG
+# chat_mode/    - Basic chat
+# search_mode/  - Document search only
+# summarize_mode/ - Document summarization
+```
+
+### **2. Copy Mode + Core**
+```bash
+# Copy the mode you need
+cp -r smarty_doc/modes/rag_mode/ /path/to/your/project/
+
+# Copy shared core (required)
+cp -r smarty_doc/core/ /path/to/your/project/
+```
+
+### **3. Copy Configuration**
+```bash
+# Choose your configuration
+cp config/settings-local.yaml /path/to/your/project/
+# or
+cp config/settings-openai.yaml /path/to/your/project/
+```
+
+### **4. Install Dependencies**
+```bash
+cd /path/to/your/project/rag_mode/
+pip install -r requirements.txt
+```
+
+### **5. Run**
+```bash
+python rag_service.py
+```
+
+## 📋 **Copy-Paste Examples**
+
+### **RAG Mode Example**
+```bash
+# Copy RAG mode for document query
+cp -r smarty_doc/modes/rag_mode/ /home/user/my_project/
+cp -r smarty_doc/core/ /home/user/my_project/
+cp config/settings-local.yaml /home/user/my_project/
+
+# Install and run
+cd /home/user/my_project/rag_mode/
+pip install -r requirements.txt
+python rag_service.py
+```
+
+### **Chat Mode Example**
+```bash
+# Copy chat mode for basic conversation
+cp -r smarty_doc/modes/chat_mode/ /home/user/chat_app/
+cp -r smarty_doc/core/ /home/user/chat_app/
+cp config/settings-openai.yaml /home/user/chat_app/
+
+# Install and run
+cd /home/user/chat_app/chat_mode/
+pip install -r requirements.txt
+python chat_service.py
+```
+
+### **Search Mode Example**
+```bash
+# Copy search mode for document search
+cp -r smarty_doc/modes/search_mode/ /home/user/search_app/
+cp -r smarty_doc/core/ /home/user/search_app/
+cp config/settings-local.yaml /home/user/search_app/
+
+# Install and run
+cd /home/user/search_app/search_mode/
+pip install -r requirements.txt
+python search_service.py
+```
+
+## 🔧 **Integration Examples**
+
+### **FastAPI Integration**
+```python
+# main.py
+from fastapi import FastAPI
+from rag_mode import create_rag_router
+
+app = FastAPI(title="My RAG App")
+app.include_router(create_rag_router("config/settings-local.yaml"))
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)
+```
+
+### **Flask Integration**
+```python
+# app.py
+from flask import Flask, request, jsonify
+from rag_mode import RAGService
+
+app = Flask(__name__)
+rag = RAGService("config/settings-openai.yaml")
+
+@app.route("/query", methods=["POST"])
+def query_documents():
+    data = request.json
+    result = rag.query_documents(data["question"])
+    return jsonify(result)
+
+if __name__ == "__main__":
+    app.run(debug=True)
+```
+
+### **Django Integration**
+```python
+# views.py
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from rag_mode import RAGService
+import json
+
+rag = RAGService("config/settings-local.yaml")
+
+@csrf_exempt
+def query_documents(request):
+    if request.method == "POST":
+        data = json.loads(request.body)
+        result = rag.query_documents(data["question"])
+        return JsonResponse(result)
+    return JsonResponse({"error": "Method not allowed"})
+```
+
+## ⚙️ **Configuration Switching**
+
+### **Local to API**
+```bash
+# Start with local configuration
+cp config/settings-local.yaml /path/to/your/project/
+
+# Switch to API (no code changes!)
+cp config/settings-openai.yaml /path/to/your/project/
+
+# Same code works with both configurations
+python rag_service.py
+```
+
+### **API to Local**
+```bash
+# Start with API configuration
+cp config/settings-openai.yaml /path/to/your/project/
+
+# Switch to local (no code changes!)
+cp config/settings-local.yaml /path/to/your/project/
+
+# Same code works with both configurations
+python rag_service.py
+```
+
+### **Mixed Configuration**
+```bash
+# Use local embedding + API LLM
+cp config/settings-mixed.yaml /path/to/your/project/
+
+# Same code works with mixed configuration
+python rag_service.py
+```
+
+## 📦 **Package Structure**
+
+### **After Copy-Paste**
+```
+your_project/
+├── rag_mode/                    # Copied mode
+│   ├── rag_service.py          # Main service
+│   ├── requirements.txt        # Dependencies
+│   └── README.md               # Usage guide
+│
+├── core/                        # Copied shared core
+│   ├── services/               # Shared services
+│   ├── components/             # Shared components
+│   └── utils/                  # Shared utilities
+│
+├── config/                      # Copied configuration
+│   └── settings-local.yaml     # Your chosen config
+│
+└── main.py                     # Your integration code
+```
+
+## 🎯 **Best Practices**
+
+### **Project Organization**
+- **Keep Core Intact**: Don't modify the core directory
+- **Mode Isolation**: Each mode should be independent
+- **Config Management**: Use environment-specific configs
+- **Documentation**: Keep the README files for reference
+
+### **Dependency Management**
+- **Virtual Environments**: Use virtual environments for isolation
+- **Requirements**: Keep requirements.txt up to date
+- **Version Pinning**: Pin specific versions for stability
+- **Testing**: Test with different configurations
+
+### **Deployment**
+- **Environment Variables**: Use environment variables for secrets
+- **Configuration Files**: Keep configs in version control
+- **Docker**: Use Docker for consistent deployments
+- **Monitoring**: Add monitoring and logging
+
+## 🚨 **Common Issues**
+
+### **Import Errors**
+```bash
+# Make sure core is in the same directory as your project
+ls -la /path/to/your/project/core/
+
+# Check Python path
+export PYTHONPATH="/path/to/your/project:$PYTHONPATH"
+```
+
+### **Configuration Issues**
+```bash
+# Check if config file exists
+ls -la /path/to/your/project/config/
+
+# Verify configuration format
+python -c "import yaml; print(yaml.safe_load(open('config/settings-local.yaml')))"
+```
+
+### **Dependency Issues**
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Check for conflicts
+pip check
+```
+
+## 📊 **Copy-Paste Benefits**
+
+| Benefit | Description | Impact |
+|---------|-------------|---------|
+| **Zero Setup** | No configuration needed | Immediate productivity |
+| **Consistent API** | Same interface everywhere | Easy learning curve |
+| **Provider Agnostic** | Works with any provider | Maximum flexibility |
+| **Self-Contained** | Everything included | No external dependencies |
+| **Documentation** | Built-in guides | Easy to understand |
+
+<Callout intent="tip">
+The copy-paste approach makes SmartyDoc **extremely easy to adopt**. You can have a working AI system in minutes, not hours or days.
+</Callout>
+

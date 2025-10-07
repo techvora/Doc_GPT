@@ -3,7 +3,7 @@
 import uvicorn
 
 from smarty_doc.main import app
-from smarty_doc.settings.settings import settings
+from smarty_doc.core.settings import settings
 
 # Set log_config=None to do not use the uvicorn logging configuration, and
 # use ours instead. For reference, see below:

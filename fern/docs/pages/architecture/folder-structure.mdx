@@ -1,0 +1,198 @@
+# Folder Structure
+
+SmartyDoc follows a clean, organized folder structure that separates concerns and makes the project easy to navigate and maintain.
+
+## 📁 **Root Directory**
+
+```
+smarty_doc/
+├── 📁 modes/                          # Mode Components
+├── 📁 core/                           # Shared Core Services
+├── 📁 config/                         # Configuration Files
+├── 📁 scripts/                        # Executable Scripts
+├── 📁 docs/                           # Documentation
+├── 📁 frontend/                       # React UI
+├── 📁 tests/                          # Test Files
+├── 📁 local_data/                     # Data Storage
+├── README.md                          # Main Documentation
+├── pyproject.toml                     # Python Project Config
+├── poetry.lock                        # Dependencies Lock
+├── LICENSE                            # Project License
+├── Makefile                           # Build Automation
+├── docker-compose.yaml               # Docker Orchestration
+├── Dockerfile.llamacpp-cpu           # CPU Docker Image
+└── Dockerfile.ollama                 # Ollama Docker Image
+```
+
+## 📁 **Modes Directory**
+
+Contains self-contained mode components:
+
+```
+modes/
+├── rag_mode/                          # Document Query (RAG)
+│   ├── rag_service.py                 # Main RAG service
+│   ├── ingest_*.py                    # Original ingest files
+│   ├── requirements.txt               # Dependencies
+│   └── README.md                      # Usage guide
+│
+├── chat_mode/                         # Basic Chat
+│   ├── chat_service.py                # Chat service
+│   ├── chat_router.py                 # FastAPI endpoints
+│   ├── requirements.txt               # Dependencies
+│   └── README.md                      # Usage guide
+│
+├── search_mode/                       # Document Search Only
+│   ├── search_service.py              # Search service
+│   ├── chunks_*.py                    # Chunk processing
+│   ├── requirements.txt               # Dependencies
+│   └── README.md                      # Usage guide
+│
+└── summarize_mode/                    # Document Summarization
+    ├── summarize_service.py           # Summarization service
+    ├── summarize_*.py                 # Summarization logic
+    ├── requirements.txt               # Dependencies
+    └── README.md                      # Usage guide
+```
+
+## 📁 **Core Directory**
+
+Contains shared services and components:
+
+```
+core/
+├── services/                          # Shared Services
+│   ├── __init__.py                    # Service exports
+│   ├── base_service.py                # Base service class
+│   ├── ingest_service.py              # Shared ingest logic
+│   ├── llm_service.py                 # Shared LLM logic
+│   ├── embedding_service.py           # Shared embedding logic
+│   └── vector_store_service.py        # Shared vector store logic
+│
+├── components/                        # Shared Components
+│   ├── embedding/                     # Embedding components
+│   ├── ingest/                        # Ingest components
+│   ├── llm/                           # LLM components
+│   ├── node_store/                    # Node store components
+│   └── vector_store/                  # Vector store components
+│
+├── settings/                          # Shared Settings
+│   ├── settings.py                     # Main settings
+│   ├── settings_loader.py             # Settings loader
+│   └── yaml.py                        # YAML utilities
+│
+├── utils/                             # Shared Utilities
+│   ├── eta.py                         # ETA calculations
+│   ├── ollama.py                      # Ollama utilities
+│   ├── retry.py                       # Retry logic
+│   └── typing.py                      # Type definitions
+│
+├── constants.py                        # Shared Constants
+├── di.py                              # Dependency Injection
+└── paths.py                           # Path Utilities
+```
+
+## 📁 **Config Directory**
+
+Organized configuration files:
+
+```
+config/
+├── settings.yaml                      # Main settings
+├── settings-local.yaml                # Local models
+├── settings-openai.yaml               # OpenAI API
+├── settings-ollama.yaml               # Ollama local
+├── settings-gemini.yaml               # Google Gemini
+├── settings-docker.yaml               # Docker config
+├── settings-azopenai.yaml             # Azure OpenAI
+├── settings-sagemaker.yaml            # AWS SageMaker
+├── settings-vllm.yaml                 # vLLM
+└── settings-ollama-pg.yaml            # Ollama+PostgreSQL
+```
+
+## 📁 **Scripts Directory**
+
+Executable scripts and utilities:
+
+```
+scripts/
+├── run_smartydoc.sh                   # Main run script
+├── start_smartydoc.sh                 # Start script
+├── setup_ollama.sh                    # Ollama setup
+├── extract_openapi.py                 # API extraction
+├── ingest_folder.py                   # Folder ingestion
+├── utils.py                           # Script utilities
+└── setup                              # Setup script
+```
+
+## 📁 **Docs Directory**
+
+Documentation files:
+
+```
+docs/
+├── QUICK_START.md                     # Quick start guide
+├── REACT_UI_SETUP.md                  # UI setup guide
+├── SMARTYDOC_COMMANDS.md              # Command reference
+├── UNIVERSAL_MODEL_GUIDE.md           # Model guide
+└── CITATION.cff                       # Citation file
+```
+
+## 🎯 **Design Principles**
+
+### **🧹 Clean Root**
+- **Minimal Files**: Only essential files in root directory
+- **Clear Purpose**: Each file has a specific role
+- **Easy Navigation**: Find files quickly
+
+### **📁 Logical Grouping**
+- **Related Files**: Group related files together
+- **Clear Separation**: Distinct boundaries between concerns
+- **Consistent Naming**: Predictable file and folder names
+
+### **📦 Self-Contained**
+- **Independent Modes**: Each mode can be copied independently
+- **Complete Dependencies**: All necessary files included
+- **Clear Documentation**: Each component has its own README
+
+## 🚀 **Benefits**
+
+### **For Developers**
+- **Easy Navigation**: Find files quickly
+- **Clear Structure**: Understand project organization
+- **Modular Design**: Work on individual components
+- **Copy-Paste Ready**: Copy entire modes to other projects
+
+### **For Users**
+- **Simple Setup**: Clear installation and configuration
+- **Multiple Options**: Choose the right mode for your needs
+- **Easy Customization**: Modify configurations without code changes
+- **Professional Structure**: Industry-standard organization
+
+## 📋 **Usage Examples**
+
+### **Copy a Mode**
+```bash
+# Copy entire mode to new project
+cp -r smarty_doc/modes/rag_mode/ /path/to/new_project/
+cp -r smarty_doc/core/ /path/to/new_project/
+cp config/settings-local.yaml /path/to/new_project/
+```
+
+### **Find Configuration**
+```bash
+# All configuration files in one place
+ls config/settings-*.yaml
+```
+
+### **Run Scripts**
+```bash
+# All executable scripts organized
+./scripts/run_smartydoc.sh
+./scripts/setup_ollama.sh
+```
+
+<Callout intent="tip">
+The folder structure is designed to be **intuitive and professional**. Related files are grouped together, making the project easy to navigate and maintain.
+</Callout>
+

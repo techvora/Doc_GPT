@@ -1,39 +1,169 @@
-This guide provides a quick start for running different profiles of SmartyDoc using Docker Compose.
-The profiles cater to various environments, including Ollama setups (CPU, CUDA, MacOS), and a fully local setup.
+This guide provides a quick start for using SmartyDoc's modular components. SmartyDoc is designed to be **copy-paste ready**, meaning you can take any mode and use it in your own project with minimal setup.
 
-By default, Docker Compose will download pre-built images from a remote registry when starting the services. However, you have the option to build the images locally if needed. Details on building Docker image locally are provided at the end of this guide.
+The new architecture provides **zero-code-complexity** components that work with both local models and third-party APIs. Simply change the configuration to switch between providers - no code changes required!
 
-If you want to run SmartyDoc locally without Docker, refer to the [Local Installation Guide](/installation).
+If you prefer Docker deployment, refer to the [Docker Setup Guide](/installation).
 
 ## Prerequisites
-- **Docker and Docker Compose:** Ensure both are installed on your system.
-  [Installation Guide for Docker](https://docs.docker.com/get-docker/), [Installation Guide for Docker Compose](https://docs.docker.com/compose/install/).
+- **Python 3.8+**: Ensure Python is installed on your system
+- **Git**: For cloning the repository
 - **Clone SmartyDoc Repository:** Clone the SmartyDoc repository to your machine and navigate to the directory:
   ```sh
   git clone https://github.com/zylon-ai/smarty-doc.git
   cd smarty-doc
   ```
 
-## Setups
+## 🚀 **Quick Start - Copy-Paste Approach**
 
-### Ollama Setups (Recommended)
-
-#### 1. Default/Ollama CPU
-
-**Description:**
-This profile runs the Ollama service using CPU resources. It is the standard configuration for running Ollama-based Private-GPT services without GPU acceleration.
-
-**Run:**
-To start the services using pre-built images, run:
-```sh
-docker-compose up
-```
-or with a specific profile:
-```sh
-docker-compose --profile ollama-cpu up
+### **1. Choose Your Mode**
+```bash
+# Available modes
+ls smarty_doc/modes/
+# rag_mode/     - Document query with RAG
+# chat_mode/    - Basic chat
+# search_mode/  - Document search only
+# summarize_mode/ - Document summarization
 ```
 
-#### 2. Ollama Nvidia CUDA
+### **2. Copy Mode + Core**
+```bash
+# Copy the mode you need (example: RAG mode)
+cp -r smarty_doc/modes/rag_mode/ /path/to/your/project/
+cp -r smarty_doc/core/ /path/to/your/project/
+```
+
+### **3. Install Dependencies**
+```bash
+cd /path/to/your/project/rag_mode/
+pip install -r requirements.txt
+```
+
+### **4. Configure**
+```bash
+# For local models
+cp config/settings-local.yaml /path/to/your/project/
+
+# For API usage
+cp config/settings-openai.yaml /path/to/your/project/
+
+# For Ollama
+cp config/settings-ollama.yaml /path/to/your/project/
+```
+
+### **5. Run**
+```bash
+python rag_service.py
+```
+
+## 📋 **Configuration Options**
+
+### **Local Setup**
+
+Use local models for complete privacy and zero cost:
+
+```bash
+# Copy local configuration
+cp config/settings-local.yaml /path/to/your/project/
+
+# Download recommended models
+mkdir -p models/llm models/embedding
+
+# Download LLM (GGUF format)
+wget -O models/llm/llama-3.1-8b-instruct.gguf \
+  "https://huggingface.co/TheBloke/Llama-3.1-8B-Instruct-GGUF/resolve/main/llama-3.1-8b-instruct-q4_k_m.gguf"
+
+# Download Embedding
+python -c "
+from sentence_transformers import SentenceTransformer
+model = SentenceTransformer('all-MiniLM-L6-v2')
+model.save('models/embedding/all-MiniLM-L6-v2')
+print('✅ Models downloaded!')
+"
+
+# Run
+python rag_service.py
+```
+
+### **API Setup**
+
+Use third-party APIs for better performance:
+
+```bash
+# Set environment variables
+export OPENAI_API_KEY="sk-your-key-here"
+
+# Copy API configuration
+cp config/settings-openai.yaml /path/to/your/project/
+
+# Run (same code!)
+python rag_service.py
+```
+
+### **Mixed Setup**
+
+Combine local and API providers for optimal balance:
+
+```bash
+# Copy mixed configuration
+cp config/settings-mixed.yaml /path/to/your/project/
+
+# Run (same code!)
+python rag_service.py
+```
+
+## 🎯 **Usage Examples**
+
+### **RAG Mode**
+```python
+from rag_mode import RAGService
+
+# Initialize (same code for all configurations)
+rag = RAGService("config/settings-local.yaml")  # or settings-openai.yaml
+
+# Ingest documents
+doc_ids = rag.ingest_documents(["doc1.pdf", "doc2.txt"])
+
+# Query documents
+result = rag.query_documents("What is AI?")
+print(result["answer"])
+```
+
+### **Chat Mode**
+```python
+from chat_mode import ChatService
+
+# Initialize
+chat = ChatService("config/settings-openai.yaml")
+
+# Chat
+response = chat.chat("Hello, how are you?")
+print(response)
+```
+
+## 🔄 **Configuration Switching**
+
+Switch between providers with zero code changes:
+
+```bash
+# Start with local
+cp config/settings-local.yaml /path/to/your/project/
+python rag_service.py
+
+# Switch to API (no code changes!)
+cp config/settings-openai.yaml /path/to/your/project/
+python rag_service.py  # Same code, different provider!
+```
+
+## 📚 **Next Steps**
+
+- **Explore Modes**: Check out [Available Modes](/modes) for detailed guides
+- **Understand Architecture**: Learn about the [Shared Core](/architecture/shared-core) design
+- **Copy-Paste Usage**: See [Copy-Paste Usage](/modes/copy-paste-usage) for integration examples
+- **Configuration**: Learn about [Configuration Switching](/modes/config-switching)
+
+## 🐳 **Docker Setup (Alternative)**
+
+If you prefer Docker deployment, you can still use the traditional Docker Compose approach:
 
 **Description:**
 This profile leverages GPU acceleration with CUDA support, suitable for computationally intensive tasks that benefit from GPU resources.
@@ -70,7 +200,7 @@ docker-compose --profile ollama-api up
 #### 1. LlamaCPP CPU
 
 **Description:**
-This profile runs the Private-GPT services locally using `llama-cpp` and Hugging Face models.
+This profile runs the SmartyDoc services locally using `llama-cpp` and Hugging Face models.
 
 **Requirements:**
 A **Hugging Face Token (HF_TOKEN)** is required for accessing Hugging Face models. Obtain your token following [this guide](/installation/getting-started/troubleshooting#downloading-gated-and-private-models).

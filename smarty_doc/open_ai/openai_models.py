@@ -6,7 +6,7 @@ from typing import Literal
 from llama_index.core.llms import ChatResponse, CompletionResponse
 from pydantic import BaseModel, Field
 
-from smarty_doc.server.chunks.chunks_service import Chunk
+from smarty_doc.modes.search_mode.chunks_service import Chunk
 
 
 class OpenAIDelta(BaseModel):
@@ -49,7 +49,7 @@ class OpenAICompletion(BaseModel):
     id: str
     object: Literal["completion", "completion.chunk"] = Field(default="completion")
     created: int = Field(..., examples=[1623340000])
-    model: Literal["private-gpt"]
+    model: Literal["smarty-doc"]
     choices: list[OpenAIChoice]
 
     @classmethod
@@ -63,7 +63,7 @@ class OpenAICompletion(BaseModel):
             id=str(uuid.uuid4()),
             object="completion",
             created=int(time.time()),
-            model="private-gpt",
+            model="smarty-doc",
             choices=[
                 OpenAIChoice(
                     message=OpenAIMessage(role="assistant", content=text),
@@ -85,7 +85,7 @@ class OpenAICompletion(BaseModel):
             id=str(uuid.uuid4()),
             object="completion.chunk",
             created=int(time.time()),
-            model="private-gpt",
+            model="smarty-doc",
             choices=[
                 OpenAIChoice(
                     delta=OpenAIDelta(content=text),

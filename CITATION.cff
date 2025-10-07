@@ -11,6 +11,6 @@ authors:
   - name: Zylon by SmartyDoc
     address: hello@zylon.ai
     website: 'https://www.zylon.ai/'
-repository-code: 'https://github.com/zylon-ai/private-gpt'
+repository-code: 'https://github.com/zylon-ai/smarty-doc'
 license: Apache-2.0
 date-released: '2023-05-02'

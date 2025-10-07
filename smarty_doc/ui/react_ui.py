@@ -12,17 +12,17 @@ from injector import inject, singleton
 from llama_index.core.llms import ChatMessage, ChatResponse, MessageRole
 from llama_index.core.types import TokenGen
 
-from smarty_doc.constants import PROJECT_ROOT_PATH
+from smarty_doc.core.constants import PROJECT_ROOT_PATH
 from smarty_doc.open_ai.extensions.context_filter import ContextFilter
-from smarty_doc.server.chat.chat_service import ChatService, CompletionGen
-from smarty_doc.server.chunks.chunks_service import Chunk, ChunksService
-from smarty_doc.server.ingest.ingest_service import IngestService
-from smarty_doc.server.recipes.summarize.summarize_service import SummarizeService
-from smarty_doc.settings.settings import settings
+from smarty_doc.modes.chat_mode.chat_service import ChatService, CompletionGen
+from smarty_doc.modes.search_mode.chunks_service import Chunk, ChunksService
+from smarty_doc.modes.rag_mode.ingest_service import IngestService
+from smarty_doc.modes.summarize_mode.summarize_service import SummarizeService
+from smarty_doc.core.settings import settings
 
 logger = logging.getLogger(__name__)
 
-FRONTEND_BUILD_PATH = PROJECT_ROOT_PATH / "frontend" / "public"
+FRONTEND_BUILD_PATH = PROJECT_ROOT_PATH.parent / "frontend" / "public"
 
 
 class Source:

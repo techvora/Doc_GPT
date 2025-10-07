@@ -9,15 +9,11 @@ from llama_index.core.callbacks import CallbackManager
 from llama_index.core.callbacks.global_handlers import create_global_handler
 from llama_index.core.settings import Settings as LlamaIndexSettings
 
-from smarty_doc.server.chat.chat_router import chat_router
-from smarty_doc.server.chunks.chunks_router import chunks_router
-from smarty_doc.server.completions.completions_router import completions_router
-from smarty_doc.server.embeddings.embeddings_router import embeddings_router
-from smarty_doc.server.health.health_router import health_router
-from smarty_doc.server.ingest.ingest_router import ingest_router
-from smarty_doc.server.recipes.summarize.summarize_router import summarize_router
-from smarty_doc.server.ui.ui_router import router as ui_router
-from smarty_doc.settings.settings import Settings
+from smarty_doc.modes.chat_mode.chat_router import chat_router
+from smarty_doc.modes.search_mode.chunks_router import chunks_router
+from smarty_doc.modes.rag_mode.ingest_router import ingest_router
+from smarty_doc.modes.summarize_mode.summarize_router import summarize_router
+from smarty_doc.core.settings import Settings
 
 logger = logging.getLogger(__name__)
 
@@ -30,14 +26,10 @@ def create_app(root_injector: Injector) -> FastAPI:
 
     app = FastAPI(dependencies=[Depends(bind_injector_to_request)])
 
-    app.include_router(completions_router)
     app.include_router(chat_router)
     app.include_router(chunks_router)
     app.include_router(ingest_router)
     app.include_router(summarize_router)
-    app.include_router(embeddings_router)
-    app.include_router(health_router)
-    app.include_router(ui_router)
 
     # Add LlamaIndex simple observability
     global_handler = create_global_handler("simple")

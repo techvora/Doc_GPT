@@ -1,7 +1,7 @@
 # Main Fern configuration file
 instances:
-  - url: privategpt.docs.buildwithfern.com
-    custom-domain: docs.privategpt.dev
+  - url: smartydoc.docs.buildwithfern.com
+    custom-domain: docs.smartydoc.dev
 
 title: SmartyDoc | Docs
 
@@ -13,15 +13,18 @@ tabs:
   quickstart:
     display-name: Quickstart
     icon: "fa-solid fa-rocket"
+  architecture:
+    display-name: Architecture
+    icon: "fa-solid fa-sitemap"
+  modes:
+    display-name: Modes
+    icon: "fa-solid fa-puzzle-piece"
   installation:
     display-name: Installation
     icon: "fa-solid fa-download"
   manual:
     display-name: Manual
     icon: "fa-solid fa-book"
-  recipes:
-    display-name: Recipes
-    icon: "fa-solid fa-flask"
   api-reference:
     display-name: API Reference
     icon: "fa-solid fa-file-contract"
@@ -41,6 +44,38 @@ navigation:
         contents:
           - page: Quickstart
             path: ./docs/pages/quickstart/quickstart.mdx
+  # Architecture and design patterns
+  - tab: architecture
+    layout:
+      - section: Design Principles
+        contents:
+          - page: Overview
+            path: ./docs/pages/architecture/overview.mdx
+          - page: Shared Core
+            path: ./docs/pages/architecture/shared-core.mdx
+          - page: Folder Structure
+            path: ./docs/pages/architecture/folder-structure.mdx
+          - page: DRY Architecture
+            path: ./docs/pages/architecture/dry-principles.mdx
+  # Available modes and components
+  - tab: modes
+    layout:
+      - section: Available Modes
+        contents:
+          - page: RAG Mode
+            path: ./docs/pages/modes/rag-mode.mdx
+          - page: Chat Mode
+            path: ./docs/pages/modes/chat-mode.mdx
+          - page: Search Mode
+            path: ./docs/pages/modes/search-mode.mdx
+          - page: Summarize Mode
+            path: ./docs/pages/modes/summarize-mode.mdx
+      - section: Usage Examples
+        contents:
+          - page: Copy-Paste Usage
+            path: ./docs/pages/modes/copy-paste-usage.mdx
+          - page: Configuration Switching
+            path: ./docs/pages/modes/config-switching.mdx
   # How to install SmartyDoc, with FAQ and troubleshooting
   - tab: installation
     layout:
@@ -50,49 +85,31 @@ navigation:
             path: ./docs/pages/installation/concepts.mdx
           - page: Installation
             path: ./docs/pages/installation/installation.mdx
+          - page: Universal Model Guide
+            path: ./docs/pages/installation/universal-model-guide.mdx
           - page: Troubleshooting
             path: ./docs/pages/installation/troubleshooting.mdx
   # Manual of SmartyDoc: how to use it and configure it
   - tab: manual
     layout:
+      - section: Getting Started
+        contents:
+          - page: Command Reference
+            path: ./docs/pages/manual/command-reference.mdx
       - section: General configuration
         contents:
           - page: Configuration
             path: ./docs/pages/manual/settings.mdx
       - section: Document management
         contents:
-          - page: Ingestion
-            path: ./docs/pages/manual/ingestion.mdx
           - page: Deletion
             path: ./docs/pages/manual/ingestion-reset.mdx
-      - section: Storage
-        contents:
-          - page: Vector Stores
-            path: ./docs/pages/manual/vectordb.mdx
-          - page: Node Stores
-            path: ./docs/pages/manual/nodestore.mdx
-      - section: Advanced Setup
-        contents:
-          - page: LLM Backends
-            path: ./docs/pages/manual/llms.mdx
-          - page: Reranking
-            path: ./docs/pages/manual/reranker.mdx
       - section: User Interface
         contents:
-          - page: Gradio Manual
-            path: ./docs/pages/ui/gradio.mdx
+          - page: React UI Setup
+            path: ./docs/pages/ui/react-ui-setup.mdx
           - page: Alternatives
             path: ./docs/pages/ui/alternatives.mdx
-  - tab: recipes
-    layout:
-      - section: Getting started
-        contents:
-          - page: Quickstart
-            path: ./docs/pages/recipes/quickstart.mdx
-      - section: General use cases
-        contents:
-          - page: Summarize
-            path: ./docs/pages/recipes/summarize.mdx
   # More advanced usage of SmartyDoc, by API
   - tab: api-reference
     layout:
@@ -111,7 +128,7 @@ navbar-links:
     text: Contact us
     url: "mailto:hello@zylon.ai"
   - type: github
-    value: "https://github.com/zylon-ai/private-gpt"
+    value: "https://github.com/zylon-ai/smarty-doc"
   - type: primary
     text: Join the Discord
     url: https://discord.com/invite/bK6mRVpErU

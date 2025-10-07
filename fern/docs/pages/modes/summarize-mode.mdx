@@ -1,0 +1,329 @@
+# Summarize Mode - Document Summarization
+
+**Document Summarization using LLM**
+
+Summarize Mode provides intelligent document summarization capabilities using LLM technology. It's perfect for creating abstracts, executive summaries, and condensed versions of long documents.
+
+## 🎯 **Use Cases**
+
+- **Executive Summaries**: Create brief summaries for executives
+- **Research Abstracts**: Generate abstracts for research papers
+- **Content Condensation**: Reduce long documents to key points
+- **Meeting Notes**: Summarize meeting transcripts
+- **Article Summaries**: Create summaries of news articles
+- **Report Generation**: Generate summary reports from data
+
+## 🚀 **Quick Start**
+
+### **1. Copy Components**
+```bash
+# Copy summarize mode + shared core
+cp -r smarty_doc/modes/summarize_mode/ /path/to/your/project/
+cp -r smarty_doc/core/ /path/to/your/project/
+```
+
+### **2. Install Dependencies**
+```bash
+cd /path/to/your/project/summarize_mode/
+pip install -r requirements.txt
+```
+
+### **3. Configure**
+```bash
+# For local models
+cp config/settings-local.yaml /path/to/your/project/
+
+# For API usage
+cp config/settings-openai.yaml /path/to/your/project/
+```
+
+### **4. Run**
+```bash
+python summarize_service.py
+```
+
+## 📋 **Features**
+
+### **📄 Document Processing**
+- **Multiple Formats**: PDF, TXT, MD, DOCX support
+- **Long Document Handling**: Process documents of any length
+- **Chunking**: Intelligent document splitting for processing
+- **Metadata Extraction**: Automatic metadata generation
+
+### **🤖 LLM Summarization**
+- **Multiple Strategies**: Different summarization approaches
+- **Length Control**: Control summary length and detail
+- **Quality Optimization**: Optimized prompts for better summaries
+- **Batch Processing**: Process multiple documents efficiently
+
+### **📊 Summary Types**
+- **Abstract**: Brief overview of document content
+- **Executive Summary**: Key points for decision makers
+- **Bullet Points**: Structured summary with key points
+- **Extractive**: Summary using original text excerpts
+- **Abstractive**: Summary with generated content
+
+## 💻 **Usage Examples**
+
+### **Python API**
+```python
+from summarize_mode import SummarizeService
+
+# Initialize summarize service
+summarize = SummarizeService("config/settings-openai.yaml")
+
+# Summarize single document
+document = """
+Artificial Intelligence (AI) is intelligence demonstrated by machines, 
+in contrast to the natural intelligence displayed by humans and animals. 
+Machine Learning is a subset of AI that focuses on algorithms that can 
+learn from data. Deep Learning uses neural networks with multiple layers 
+to process complex patterns in data.
+"""
+
+summary = summarize.summarize_document(document)
+print(f"Summary: {summary}")
+
+# Summarize with specific strategy
+summary = summarize.summarize_document(
+    document, 
+    strategy="executive_summary",
+    max_length=100
+)
+
+# Batch summarization
+documents = [doc1, doc2, doc3]
+summaries = summarize.batch_summarize(documents)
+```
+
+### **FastAPI Integration**
+```python
+from fastapi import FastAPI
+from summarize_mode import create_summarize_router
+
+app = FastAPI()
+app.include_router(create_summarize_router("config/settings-local.yaml"))
+
+# Run: uvicorn main:app --reload
+```
+
+### **HTTP API**
+```bash
+# Summarize document
+curl -X POST "http://localhost:8001/summarize/document" \
+  -H "Content-Type: application/json" \
+  -d '{"document": "Long document text...", "strategy": "abstract"}'
+
+# Batch summarize
+curl -X POST "http://localhost:8001/summarize/batch" \
+  -H "Content-Type: application/json" \
+  -d '{"documents": ["doc1", "doc2", "doc3"], "strategy": "executive_summary"}'
+
+# Upload and summarize file
+curl -X POST "http://localhost:8001/summarize/upload" \
+  -F "file=@document.pdf" \
+  -F "strategy=bullet_points"
+```
+
+## ⚙️ **Configuration**
+
+### **Local Configuration**
+```yaml
+# config/settings-local.yaml
+llm:
+  model_path: "models/llm/llama-3.1-8b-instruct.gguf"
+  type: "gguf"
+  context_window: 4096
+  max_tokens: 512
+  temperature: 0.3  # Lower temperature for more focused summaries
+
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"
+  type: "sentence-transformers"
+  device: "auto"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+### **API Configuration**
+```yaml
+# config/settings-openai.yaml
+llm:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+  max_tokens: 512
+  temperature: 0.3
+
+embedding:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-ada-002"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+## 🔧 **API Endpoints**
+
+### **Document Management**
+- `POST /summarize/document` - Summarize text document
+- `POST /summarize/upload` - Upload and summarize file
+- `POST /summarize/batch` - Batch summarize documents
+
+### **Summary Operations**
+- `POST /summarize/extract` - Extractive summarization
+- `POST /summarize/abstract` - Abstractive summarization
+- `POST /summarize/executive` - Executive summary
+
+### **System Operations**
+- `GET /summarize/stats` - Get service statistics
+- `GET /summarize/strategies` - Get available strategies
+
+## 📊 **Summarization Strategies**
+
+### **Abstract**
+- **Purpose**: Brief overview of document content
+- **Length**: 10-20% of original document
+- **Use Case**: Quick understanding of document
+
+### **Executive Summary**
+- **Purpose**: Key points for decision makers
+- **Length**: 5-10% of original document
+- **Use Case**: Business reports, research papers
+
+### **Bullet Points**
+- **Purpose**: Structured summary with key points
+- **Length**: Variable, typically 5-15 points
+- **Use Case**: Meeting notes, action items
+
+### **Extractive**
+- **Purpose**: Summary using original text excerpts
+- **Length**: 15-25% of original document
+- **Use Case**: Preserving original language
+
+### **Abstractive**
+- **Purpose**: Summary with generated content
+- **Length**: 10-20% of original document
+- **Use Case**: Creating new content from original
+
+## 🎯 **Model Recommendations**
+
+### **Local Models**
+| Model | Size | Best For | Quality |
+|-------|------|----------|---------|
+| **Llama 3.1 8B Instruct** | ~4.7GB | General summarization | ⭐⭐⭐⭐⭐ |
+| **Llama 3.1 7B Instruct** | ~4.1GB | General summarization | ⭐⭐⭐⭐⭐ |
+| **Mistral 7B Instruct** | ~4.1GB | Creative summaries | ⭐⭐⭐⭐ |
+| **CodeLlama 7B Instruct** | ~3.8GB | Technical summaries | ⭐⭐⭐⭐ |
+
+### **API Models**
+| Model | Cost | Best For | Quality |
+|-------|------|----------|---------|
+| **GPT-3.5-turbo** | Low | General summarization | ⭐⭐⭐⭐ |
+| **GPT-4** | High | Complex summarization | ⭐⭐⭐⭐⭐ |
+| **Gemini Pro** | Medium | Creative summaries | ⭐⭐⭐⭐ |
+| **Claude 3 Haiku** | Medium | Fast summarization | ⭐⭐⭐⭐ |
+
+## 📝 **Summarization Examples**
+
+### **Research Paper Abstract**
+```python
+summary = summarize.summarize_document(
+    research_paper,
+    strategy="abstract",
+    max_length=200
+)
+```
+
+### **Executive Summary**
+```python
+summary = summarize.summarize_document(
+    business_report,
+    strategy="executive_summary",
+    max_length=100
+)
+```
+
+### **Meeting Notes**
+```python
+summary = summarize.summarize_document(
+    meeting_transcript,
+    strategy="bullet_points",
+    max_points=10
+)
+```
+
+### **Technical Documentation**
+```python
+summary = summarize.summarize_document(
+    technical_doc,
+    strategy="extractive",
+    max_length=300
+)
+```
+
+## 🚨 **Troubleshooting**
+
+### **Common Issues**
+
+1. **Poor Summary Quality**
+   ```bash
+   # Try different models
+   # Adjust temperature settings
+   # Use more specific prompts
+   ```
+
+2. **Summary Too Long/Short**
+   ```bash
+   # Adjust max_length parameter
+   # Try different strategies
+   # Modify prompt instructions
+   ```
+
+3. **Slow Processing**
+   ```bash
+   # Use smaller models
+   # Reduce document chunk size
+   # Use API for better performance
+   ```
+
+## 📁 **File Structure**
+
+```
+summarize_mode/
+├── summarize_service.py        # Main summarize service using shared core
+├── summarize_*.py             # Original summarize files (for reference)
+├── requirements.txt            # Dependencies
+└── README.md                   # Usage guide
+```
+
+## 🎯 **Best Practices**
+
+### **Document Preparation**
+- **Clean Text**: Remove unnecessary formatting
+- **Structure**: Maintain document structure
+- **Length**: Consider document length for processing
+- **Context**: Provide relevant context
+
+### **Summarization Optimization**
+- **Strategy Selection**: Choose the right strategy for your use case
+- **Length Control**: Set appropriate length limits
+- **Quality Tuning**: Adjust temperature and other parameters
+- **Batch Processing**: Process multiple documents together
+
+### **Performance Optimization**
+- **Model Selection**: Choose the right model for your needs
+- **Chunking**: Optimize chunk size for processing
+- **Caching**: Cache frequently accessed summaries
+- **Parallel Processing**: Process multiple documents in parallel
+
+<Callout intent="tip">
+Summarize Mode is perfect for **creating concise versions of long documents** and **generating executive summaries**. It's ideal for business reports, research papers, and content condensation.
+</Callout>
+

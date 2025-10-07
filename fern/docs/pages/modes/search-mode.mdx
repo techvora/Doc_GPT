@@ -1,0 +1,280 @@
+# Search Mode - Document Search
+
+**Document Search without LLM Generation**
+
+Search Mode provides pure document search capabilities without LLM generation. It's perfect for finding relevant documents, building search interfaces, and creating document discovery systems.
+
+## 🎯 **Use Cases**
+
+- **Document Discovery**: Find relevant documents in large collections
+- **Search Interface**: Build search functionality for applications
+- **Content Filtering**: Filter documents by relevance
+- **Research**: Find specific information across documents
+- **Knowledge Management**: Organize and search through knowledge bases
+
+## 🚀 **Quick Start**
+
+### **1. Copy Components**
+```bash
+# Copy search mode + shared core
+cp -r smarty_doc/modes/search_mode/ /path/to/your/project/
+cp -r smarty_doc/core/ /path/to/your/project/
+```
+
+### **2. Install Dependencies**
+```bash
+cd /path/to/your/project/search_mode/
+pip install -r requirements.txt
+```
+
+### **3. Configure**
+```bash
+# For local models
+cp config/settings-local.yaml /path/to/your/project/
+
+# For API usage
+cp config/settings-openai.yaml /path/to/your/project/
+```
+
+### **4. Run**
+```bash
+python search_service.py
+```
+
+## 📋 **Features**
+
+### **🔍 Semantic Search**
+- **Meaning-Based**: Find documents by meaning, not just keywords
+- **Relevance Scoring**: Rank results by semantic similarity
+- **Context Awareness**: Understand query context and intent
+- **Multi-Language**: Support for multiple languages
+
+### **📄 Document Management**
+- **Multiple Formats**: Support for PDF, TXT, MD, DOCX
+- **Batch Ingestion**: Process multiple documents efficiently
+- **Metadata Extraction**: Automatic metadata generation
+- **Chunking**: Intelligent document splitting
+
+### **⚡ Performance**
+- **Fast Search**: Optimized for speed and efficiency
+- **Batch Queries**: Process multiple queries at once
+- **Caching**: Cache frequently accessed results
+- **Scalability**: Handle large document collections
+
+## 💻 **Usage Examples**
+
+### **Python API**
+```python
+from search_mode import SearchService
+
+# Initialize search service
+search = SearchService("config/settings-local.yaml")
+
+# Ingest documents
+documents = [
+    "Artificial Intelligence (AI) is intelligence demonstrated by machines.",
+    "Machine Learning is a subset of AI that focuses on algorithms.",
+    "Deep Learning uses neural networks with multiple layers.",
+    "Natural Language Processing (NLP) is a branch of AI."
+]
+search.ingest_documents(documents)
+
+# Search documents
+results = search.search_documents("AI machine learning")
+for result in results:
+    print(f"Score: {result['score']:.3f}")
+    print(f"Text: {result['text'][:100]}...")
+    print(f"Metadata: {result['metadata']}")
+    print("---")
+
+# Batch search
+queries = ["What is AI?", "How does ML work?", "What is NLP?"]
+batch_results = search.batch_search(queries)
+```
+
+### **FastAPI Integration**
+```python
+from fastapi import FastAPI
+from search_mode import create_search_router
+
+app = FastAPI()
+app.include_router(create_search_router("config/settings-openai.yaml"))
+
+# Run: uvicorn main:app --reload
+```
+
+### **HTTP API**
+```bash
+# Ingest documents
+curl -X POST "http://localhost:8001/search/ingest" \
+  -H "Content-Type: application/json" \
+  -d '{"documents": ["AI is intelligence demonstrated by machines."]}'
+
+# Search documents
+curl -X POST "http://localhost:8001/search/query" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "artificial intelligence", "top_k": 5}'
+
+# Batch search
+curl -X POST "http://localhost:8001/search/batch" \
+  -H "Content-Type: application/json" \
+  -d '{"queries": ["AI", "ML", "NLP"], "top_k": 3}'
+```
+
+## ⚙️ **Configuration**
+
+### **Local Configuration**
+```yaml
+# config/settings-local.yaml
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"
+  type: "sentence-transformers"
+  device: "auto"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+
+# No LLM needed for search mode
+```
+
+### **API Configuration**
+```yaml
+# config/settings-openai.yaml
+embedding:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-ada-002"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+
+# No LLM needed for search mode
+```
+
+## 🔧 **API Endpoints**
+
+### **Document Management**
+- `POST /search/ingest` - Ingest documents
+- `POST /search/upload` - Upload and ingest file
+- `DELETE /search/documents` - Delete documents
+
+### **Search Operations**
+- `POST /search/query` - Search documents
+- `POST /search/batch` - Batch search queries
+- `POST /search/similar` - Find similar documents
+
+### **System Operations**
+- `GET /search/stats` - Get service statistics
+- `GET /search/embedding-info` - Get embedding model info
+
+## 📊 **Embedding Model Recommendations**
+
+### **Local Models**
+| Model | Size | Quality | Speed | Best For |
+|-------|------|---------|-------|----------|
+| **all-MiniLM-L6-v2** | ~80MB | ⭐⭐⭐⭐ | Fast | General search |
+| **all-mpnet-base-v2** | ~420MB | ⭐⭐⭐⭐⭐ | Medium | High-quality search |
+| **BAAI/bge-small-en-v1.5** | ~130MB | ⭐⭐⭐⭐ | Fast | Multilingual |
+| **BAAI/bge-base-en-v1.5** | ~440MB | ⭐⭐⭐⭐⭐ | Medium | Best quality |
+
+### **API Models**
+| Model | Cost | Quality | Best For |
+|-------|------|---------|----------|
+| **text-embedding-ada-002** | Low | ⭐⭐⭐⭐ | General search |
+| **text-embedding-3-small** | Medium | ⭐⭐⭐⭐⭐ | High-quality search |
+| **text-embedding-3-large** | High | ⭐⭐⭐⭐⭐ | Best quality |
+
+## 🔍 **Search Examples**
+
+### **Semantic Search**
+```python
+# Find documents about AI concepts
+results = search.search_documents("artificial intelligence concepts")
+```
+
+### **Technical Search**
+```python
+# Find technical documentation
+results = search.search_documents("machine learning algorithms")
+```
+
+### **Contextual Search**
+```python
+# Find documents with specific context
+results = search.search_documents("Python programming tutorials")
+```
+
+### **Metadata Filtering**
+```python
+# Search with metadata filters
+results = search.search_documents(
+    "AI research", 
+    filters={"category": "research", "year": "2023"}
+)
+```
+
+## 🚨 **Troubleshooting**
+
+### **Common Issues**
+
+1. **No Results Found**
+   ```bash
+   # Check if documents are ingested
+   curl -X GET "http://localhost:8001/search/stats"
+   
+   # Try broader search terms
+   # Check embedding model quality
+   ```
+
+2. **Poor Search Quality**
+   ```bash
+   # Try different embedding models
+   # Adjust chunk size
+   # Improve document preprocessing
+   ```
+
+3. **Slow Search Performance**
+   ```bash
+   # Use smaller embedding models
+   # Optimize vector store settings
+   # Use API for better performance
+   ```
+
+## 📁 **File Structure**
+
+```
+search_mode/
+├── search_service.py           # Main search service using shared core
+├── chunks_*.py                 # Original chunk files (for reference)
+├── requirements.txt            # Dependencies
+└── README.md                   # Usage guide
+```
+
+## 🎯 **Best Practices**
+
+### **Document Preparation**
+- **Clean Text**: Remove unnecessary formatting
+- **Consistent Structure**: Use consistent document structure
+- **Metadata**: Add relevant metadata to documents
+- **Chunking**: Optimize chunk size for your use case
+
+### **Search Optimization**
+- **Query Refinement**: Use specific, focused search terms
+- **Result Filtering**: Use metadata filters to narrow results
+- **Batch Processing**: Process multiple queries together
+- **Caching**: Cache frequently accessed results
+
+### **Performance Optimization**
+- **Model Selection**: Choose the right embedding model
+- **Vector Store**: Optimize vector store settings
+- **Indexing**: Regularly update document indexes
+- **Scaling**: Use appropriate hardware for large collections
+
+<Callout intent="tip">
+Search Mode is perfect for **document discovery and search interfaces** without the complexity of LLM generation. It's ideal for building search functionality into applications.
+</Callout>
+

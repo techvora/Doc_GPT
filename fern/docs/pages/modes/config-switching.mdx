@@ -1,0 +1,328 @@
+# Configuration Switching
+
+**Switch Between Providers with Zero Code Changes**
+
+SmartyDoc's configuration-driven architecture allows you to switch between different providers (local models, APIs, mixed setups) by simply changing configuration files - no code modifications required.
+
+## 🎯 **Configuration Philosophy**
+
+### **Zero Code Complexity**
+- **Same Code**: The same code works for all providers
+- **Config-Driven**: Behavior is controlled by configuration
+- **Environment Agnostic**: Works in any environment
+- **Provider Agnostic**: Supports any provider combination
+
+### **Configuration Hierarchy**
+1. **Default Config**: Built-in defaults
+2. **File Config**: YAML configuration files
+3. **Environment Variables**: Override specific values
+4. **Runtime Config**: Dynamic configuration updates
+
+## 🔄 **Switching Examples**
+
+### **Local to API**
+```bash
+# Start with local configuration
+cp config/settings-local.yaml /path/to/your/project/
+
+# Run with local models
+python rag_service.py
+# Uses: Local LLM + Local Embedding + Local Vector Store
+
+# Switch to API (no code changes!)
+cp config/settings-openai.yaml /path/to/your/project/
+
+# Run with API models (same code!)
+python rag_service.py
+# Uses: OpenAI LLM + OpenAI Embedding + Local Vector Store
+```
+
+### **API to Local**
+```bash
+# Start with API configuration
+cp config/settings-openai.yaml /path/to/your/project/
+
+# Run with API models
+python rag_service.py
+# Uses: OpenAI LLM + OpenAI Embedding + Local Vector Store
+
+# Switch to local (no code changes!)
+cp config/settings-local.yaml /path/to/your/project/
+
+# Run with local models (same code!)
+python rag_service.py
+# Uses: Local LLM + Local Embedding + Local Vector Store
+```
+
+### **Mixed Configuration**
+```bash
+# Use mixed configuration
+cp config/settings-mixed.yaml /path/to/your/project/
+
+# Run with mixed setup (same code!)
+python rag_service.py
+# Uses: OpenAI LLM + Local Embedding + Local Vector Store
+```
+
+## ⚙️ **Configuration Files**
+
+### **Local Configuration**
+```yaml
+# config/settings-local.yaml
+llm:
+  model_path: "models/llm/llama-3.1-8b-instruct.gguf"
+  type: "gguf"
+  context_window: 4096
+  max_tokens: 256
+  temperature: 0.7
+
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"
+  type: "sentence-transformers"
+  device: "auto"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+### **API Configuration**
+```yaml
+# config/settings-openai.yaml
+llm:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+  max_tokens: 256
+  temperature: 0.7
+
+embedding:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-ada-002"
+
+vector_store:
+  type: "chromadb"
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+### **Mixed Configuration**
+```yaml
+# config/settings-mixed.yaml
+llm:
+  provider: "openai"          # API for better performance
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"  # Local for privacy
+  type: "sentence-transformers"
+
+vector_store:
+  type: "chromadb"           # Local for data control
+  path: "data/chroma"
+  collection_name: "smarty_doc"
+```
+
+## 🔧 **Provider Detection**
+
+### **Automatic Detection**
+The system automatically detects provider types based on configuration:
+
+```python
+# Local provider detection
+if "model_path" in config and os.path.exists(config["model_path"]):
+    return "local"
+
+# API provider detection
+elif "api_key" in config and "provider" in config:
+    return "api"
+```
+
+### **Configuration Examples**
+
+#### **Local LLM**
+```yaml
+llm:
+  model_path: "models/llm/llama-3.1-8b-instruct.gguf"
+  type: "gguf"
+```
+
+#### **API LLM**
+```yaml
+llm:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+```
+
+#### **Local Embedding**
+```yaml
+embedding:
+  model_path: "models/embedding/all-MiniLM-L6-v2"
+  type: "sentence-transformers"
+```
+
+#### **API Embedding**
+```yaml
+embedding:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "text-embedding-ada-002"
+```
+
+## 🌐 **Environment Variables**
+
+### **API Keys**
+```bash
+# OpenAI
+export OPENAI_API_KEY="sk-your-key-here"
+
+# Gemini
+export GEMINI_API_KEY="your-key-here"
+
+# Azure OpenAI
+export AZURE_OPENAI_API_KEY="your-key-here"
+export AZURE_OPENAI_ENDPOINT="https://your-resource.openai.azure.com/"
+
+# Anthropic
+export ANTHROPIC_API_KEY="your-key-here"
+```
+
+### **Configuration Override**
+```bash
+# Override specific settings
+export SMARTYDOC_LLM_MODEL="gpt-4"
+export SMARTYDOC_EMBEDDING_MODEL="text-embedding-3-small"
+export SMARTYDOC_MAX_TOKENS="512"
+```
+
+## 🔄 **Runtime Configuration**
+
+### **Dynamic Switching**
+```python
+from rag_mode import RAGService
+
+# Initialize with local config
+rag = RAGService("config/settings-local.yaml")
+
+# Switch to API at runtime
+rag.update_config({
+    "llm": {
+        "provider": "openai",
+        "api_key": "sk-...",
+        "model": "gpt-3.5-turbo"
+    }
+})
+
+# Same code works with new configuration
+result = rag.query_documents("What is AI?")
+```
+
+### **Configuration Validation**
+```python
+# Validate configuration
+config = rag.get_config()
+print(f"LLM Provider: {config['llm'].get('provider', 'local')}")
+print(f"Embedding Provider: {config['embedding'].get('provider', 'local')}")
+print(f"Vector Store: {config['vector_store']['type']}")
+```
+
+## 📊 **Provider Comparison**
+
+### **Performance Comparison**
+| Provider | Speed | Cost | Privacy | Quality |
+|----------|-------|------|---------|---------|
+| **Local** | Medium | Free | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ |
+| **API** | Fast | Paid | ⭐⭐ | ⭐⭐⭐⭐⭐ |
+| **Mixed** | Fast | Low | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ |
+
+### **Use Case Recommendations**
+| Use Case | Recommended Setup | Reason |
+|----------|------------------|---------|
+| **Development** | Local | Free, fast iteration |
+| **Production** | API | Better performance, reliability |
+| **Privacy-Critical** | Local | Data stays on-premise |
+| **Cost-Sensitive** | Mixed | Balance cost and performance |
+| **High-Volume** | API | Better scalability |
+
+## 🎯 **Switching Strategies**
+
+### **Development to Production**
+```bash
+# Development: Local models
+cp config/settings-local.yaml /path/to/project/
+
+# Production: API models
+cp config/settings-openai.yaml /path/to/project/
+```
+
+### **Privacy-Critical Applications**
+```bash
+# Keep sensitive data local
+cp config/settings-local.yaml /path/to/project/
+
+# Or use mixed: local embedding + API LLM
+cp config/settings-mixed.yaml /path/to/project/
+```
+
+### **Cost Optimization**
+```bash
+# Use API for LLM, local for embedding
+cp config/settings-mixed.yaml /path/to/project/
+
+# Or use local for everything
+cp config/settings-local.yaml /path/to/project/
+```
+
+## 🚨 **Common Issues**
+
+### **Configuration Not Found**
+```bash
+# Check if config file exists
+ls -la config/settings-*.yaml
+
+# Verify file path
+python -c "import os; print(os.path.exists('config/settings-local.yaml'))"
+```
+
+### **Environment Variables Missing**
+```bash
+# Check environment variables
+echo $OPENAI_API_KEY
+echo $GEMINI_API_KEY
+
+# Set environment variables
+export OPENAI_API_KEY="sk-your-key-here"
+```
+
+### **Provider Detection Failed**
+```bash
+# Check configuration format
+python -c "import yaml; print(yaml.safe_load(open('config/settings-local.yaml')))"
+
+# Verify model paths exist
+ls -la models/llm/
+ls -la models/embedding/
+```
+
+## 📋 **Best Practices**
+
+### **Configuration Management**
+- **Version Control**: Keep configs in version control
+- **Environment-Specific**: Use different configs for different environments
+- **Secrets Management**: Use environment variables for API keys
+- **Documentation**: Document configuration options
+
+### **Switching Strategy**
+- **Test Configurations**: Test all configurations before deployment
+- **Gradual Migration**: Switch one component at a time
+- **Fallback Options**: Have fallback configurations ready
+- **Monitoring**: Monitor performance after switching
+
+<Callout intent="tip">
+Configuration switching makes SmartyDoc **extremely flexible**. You can optimize for cost, performance, privacy, or any combination without changing a single line of code.
+</Callout>
+

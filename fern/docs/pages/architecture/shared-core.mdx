@@ -1,0 +1,155 @@
+# Shared Core Services
+
+The **Shared Core** is the heart of SmartyDoc's architecture, implementing the DRY (Don't Repeat Yourself) principle by centralizing common functionality used across all modes.
+
+## 🎯 **Core Services**
+
+### **BaseService**
+The foundation class that all services inherit from:
+- **Configuration Management**: Load and manage YAML configurations
+- **Provider Detection**: Automatically detect local vs API providers
+- **Error Handling**: Consistent error handling across all services
+
+### **IngestService**
+Handles document processing and ingestion:
+- **File Processing**: Extract content from various file formats
+- **Text Chunking**: Split documents into manageable chunks
+- **Metadata Extraction**: Extract and manage document metadata
+- **Batch Processing**: Handle multiple documents efficiently
+
+### **LLMService**
+Manages language model interactions:
+- **Provider Abstraction**: Works with both local and API models
+- **Streaming Support**: Real-time response streaming
+- **Chat Interface**: Conversation management
+- **Prompt Engineering**: Context-aware prompt generation
+
+### **EmbeddingService**
+Handles text embedding generation:
+- **Multi-Provider Support**: Local models and API services
+- **Batch Processing**: Efficient batch embedding generation
+- **Dimension Management**: Handle different embedding dimensions
+- **Query Optimization**: Specialized query embeddings
+
+### **VectorStoreService**
+Manages vector database operations:
+- **Multi-Backend Support**: ChromaDB, Qdrant, Pinecone, etc.
+- **Document Storage**: Store and retrieve document embeddings
+- **Similarity Search**: Find relevant documents
+- **Metadata Filtering**: Advanced search capabilities
+
+## 🔧 **Service Architecture**
+
+```mermaid
+graph TD
+    A[Mode Component] --> B[BaseService]
+    B --> C[IngestService]
+    B --> D[LLMService]
+    B --> E[EmbeddingService]
+    B --> F[VectorStoreService]
+    
+    C --> G[File Processing]
+    C --> H[Text Chunking]
+    
+    D --> I[Local LLM]
+    D --> J[API LLM]
+    
+    E --> K[Local Embedding]
+    E --> L[API Embedding]
+    
+    F --> M[ChromaDB]
+    F --> N[Qdrant]
+    F --> O[Pinecone]
+```
+
+## 📋 **Service Interface**
+
+### **Common Methods**
+All services implement consistent interfaces:
+
+```python
+class BaseService:
+    def __init__(self, config_path: Optional[str] = None)
+    def get_config(self) -> Dict[str, Any]
+    def update_config(self, new_config: Dict[str, Any])
+```
+
+### **Service-Specific Methods**
+Each service provides specialized functionality:
+
+```python
+# IngestService
+def ingest_file(self, file_path: str) -> Dict[str, Any]
+def ingest_files(self, file_paths: List[str]) -> Dict[str, Any]
+def ingest_text(self, text: str) -> Dict[str, Any]
+
+# LLMService
+def complete(self, prompt: str) -> str
+def stream(self, prompt: str) -> Generator[str, None, None]
+def chat_complete(self, messages: List[Dict[str, str]]) -> str
+
+# EmbeddingService
+def embed(self, text: str) -> List[float]
+def embed_batch(self, texts: List[str]) -> List[List[float]]
+
+# VectorStoreService
+def add_documents(self, documents: List[str], embeddings: List[List[float]])
+def search(self, query_embedding: List[float], top_k: int) -> List[Dict[str, Any]]
+```
+
+## 🔄 **Provider Detection**
+
+The core services automatically detect the provider type based on configuration:
+
+### **Local Provider Detection**
+```yaml
+llm:
+  model_path: "models/llm/llama-3.1-8b-instruct.gguf"
+  type: "gguf"
+```
+
+### **API Provider Detection**
+```yaml
+llm:
+  provider: "openai"
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-3.5-turbo"
+```
+
+## 🎯 **Benefits**
+
+### **🔄 DRY Principle**
+- **No Code Duplication**: Common logic is centralized
+- **Single Source of Truth**: Update core once, affects all modes
+- **Consistent Behavior**: Same functionality across all modes
+
+### **📦 Modularity**
+- **Independent Services**: Each service can be used separately
+- **Easy Testing**: Services can be tested in isolation
+- **Flexible Composition**: Mix and match services as needed
+
+### **⚙️ Configuration-Driven**
+- **Zero Code Changes**: Switch providers via configuration
+- **Environment Agnostic**: Same code works everywhere
+- **Easy Deployment**: Different configs for different environments
+
+## 🚀 **Usage Example**
+
+```python
+from core.services import IngestService, LLMService, VectorStoreService
+
+# Initialize services with shared core
+ingest = IngestService("config/settings-local.yaml")
+llm = LLMService("config/settings-openai.yaml")
+vector_store = VectorStoreService("config/settings-local.yaml")
+
+# Use services - same code regardless of provider
+doc_ids = ingest.ingest_files(["doc1.pdf", "doc2.txt"])
+answer = llm.complete("What is AI?")
+results = vector_store.search_by_text("machine learning")
+```
+
+<Callout intent="tip">
+The shared core services eliminate code duplication and provide a consistent interface across all providers and modes.
+</Callout>
+
