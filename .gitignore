@@ -29,8 +29,4 @@ __pycache__/
 
 # macOS
 .DS_Store
-.models/llm/
-.models/embedding/
-.models/custom/
-.models/llm/gpt-oss-20b/
-.models/llm/llama-3.1-8b/
+.models/
