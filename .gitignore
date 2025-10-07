@@ -29,7 +29,11 @@ __pycache__/
 
 # macOS
 .DS_Store
-models/llm/
-models/embedding/
-models/custom/
+# Model files (but keep directory structure)
+models/llm/*
+!models/llm/.gitkeep
+models/embedding/*
+!models/embedding/.gitkeep
+models/custom/*
+!models/custom/.gitkeep
 local_data/
