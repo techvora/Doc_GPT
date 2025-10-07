@@ -29,4 +29,7 @@ __pycache__/
 
 # macOS
 .DS_Store
-.models
+models/llm/
+models/embedding/
+models/custom/
+local_data/
